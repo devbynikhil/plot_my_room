@@ -127,7 +127,7 @@ const Upload = ({ onComplete }: UploadProps) => {
             <p>
               {isSignedIn
                 ? "Click to upload or just drag and drop"
-                : "Sign in or sign up with Puter to upload"}
+                : "Sign in to upload your layout"}
             </p>
             <p className="help">Maximum file size 50 MB.</p>
           </div>
@@ -149,7 +149,7 @@ const Upload = ({ onComplete }: UploadProps) => {
               <div className="bar" style={{ width: `${progress}%` }} />
 
               <p className="status-text">
-                {progress < 100 ? "Analyzing Floor Plan..." : "Redirecting..."}
+                {progress < 100 ? "Analyzing Layout..." : "Opening Editor..."}
               </p>
             </div>
           </div>

@@ -1,5 +1,6 @@
 {
-  "name": "roomify",
+  "name": "plot-my-room",
+  "author": "Nikhil Kumar <nk10nikhil@gmail.com> (https://github.com/nk10nikhil)",
   "private": true,
   "type": "module",
   "scripts": {

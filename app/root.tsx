@@ -29,6 +29,15 @@ export const links: Route.LinksFunction = () => [
   },
 ];
 
+export const meta: Route.MetaFunction = () => [
+  { title: "Plot My Room" },
+  {
+    name: "description",
+    content:
+      "Plot My Room helps you transform 2D floor plans into AI-rendered room visualizations.",
+  },
+];
+
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -55,6 +64,31 @@ const DEFAULT_AUTH_STATE: AuthState = {
 
 export default function App() {
   const [authState, setAuthState] = useState<AuthState>(DEFAULT_AUTH_STATE);
+  const [theme, setTheme] = useState<ThemeMode>("light");
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const storedTheme = window.localStorage.getItem("plot-my-room-theme");
+
+    if (storedTheme === "light" || storedTheme === "dark") {
+      setTheme(storedTheme);
+      return;
+    }
+
+    const prefersDark = window.matchMedia(
+      "(prefers-color-scheme: dark)",
+    ).matches;
+    setTheme(prefersDark ? "dark" : "light");
+
+    root.style.colorScheme = prefersDark ? "dark" : "light";
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.setAttribute("data-theme", theme);
+    root.style.colorScheme = theme;
+    window.localStorage.setItem("plot-my-room-theme", theme);
+  }, [theme]);
 
   const refreshAuth = async () => {
     try {
@@ -87,9 +121,15 @@ export default function App() {
     return await refreshAuth();
   };
 
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  };
+
   return (
     <main className="min-h-screen bg-background text-foreground relative z-10">
-      <Outlet context={{ ...authState, refreshAuth, signIn, signOut }} />;
+      <Outlet
+        context={{ ...authState, refreshAuth, signIn, signOut, theme, toggleTheme }}
+      />
     </main>
   );
 }

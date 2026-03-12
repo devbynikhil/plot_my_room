@@ -1,7 +1,7 @@
 import { useNavigate, useOutletContext, useParams } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import { generate3DView } from "../../lib/ai.action";
-import { Box, Download, RefreshCcw, Share2, X } from "lucide-react";
+import { Box, Download, Moon, RefreshCcw, Share2, Sun, X } from "lucide-react";
 import Button from "../../components/ui/Button";
 import { createProject, getProjectById } from "../../lib/puter.action";
 import {
@@ -12,7 +12,7 @@ import {
 const VisualizerId = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { userId } = useOutletContext<AuthContext>();
+  const { userId, theme, toggleTheme } = useOutletContext<AuthContext>();
 
   const hasInitialGenerated = useRef(false);
 
@@ -28,7 +28,7 @@ const VisualizerId = () => {
 
     const link = document.createElement("a");
     link.href = currentImage;
-    link.download = `roomify-${id || "design"}.png`;
+    link.download = `plot-my-room-${id || "design"}.png`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -122,11 +122,31 @@ const VisualizerId = () => {
         <div className="brand">
           <Box className="logo" />
 
-          <span className="name">Roomify</span>
+          <span className="name">Plot My Room</span>
         </div>
-        <Button variant="ghost" size="sm" onClick={handleBack} className="exit">
-          <X className="icon" /> Exit Editor
-        </Button>
+
+        <div className="actions">
+          <Button
+            onClick={toggleTheme}
+            size="sm"
+            variant="ghost"
+            className="theme-toggle"
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+            title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+          >
+            {theme === "light" ? <Moon size={14} /> : <Sun size={14} />}
+            <span>{theme === "light" ? "Dark" : "Light"}</span>
+          </Button>
+
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleBack}
+            className="exit"
+          >
+            <X className="icon" /> Exit Editor
+          </Button>
+        </div>
       </nav>
 
       <section className="content">
@@ -134,7 +154,7 @@ const VisualizerId = () => {
           <div className="panel-header">
             <div className="panel-meta">
               <p>Project</p>
-              <h2>{project?.name || `Residence ${id}`}</h2>
+              <h2>{project?.name || `Layout ${id}`}</h2>
               <p className="note">Created by You</p>
             </div>
 
@@ -175,7 +195,7 @@ const VisualizerId = () => {
                   <RefreshCcw className="spinner" />
                   <span className="title">Rendering...</span>
                   <span className="subtitle">
-                    Generating your 3D visualization
+                    Generating your room visualization
                   </span>
                 </div>
               </div>
@@ -206,7 +226,7 @@ const VisualizerId = () => {
                 }
                 itemTwo={
                   <ReactCompareSliderImage
-                    src={currentImage || project?.renderedImage}
+                    src={currentImage ?? project?.renderedImage ?? ""}
                     alt="after"
                     className="compare-img"
                   />

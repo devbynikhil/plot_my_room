@@ -1,9 +1,9 @@
-import { Box } from "lucide-react";
+import { Box, Moon, Sun } from "lucide-react";
 import Button from "./ui/Button";
 import { useOutletContext } from "react-router";
 
 const Navbar = () => {
-  const { isSignedIn, userName, signIn, signOut } =
+  const { isSignedIn, userName, signIn, signOut, theme, toggleTheme } =
     useOutletContext<AuthContext>();
 
   const handleAuthClick = async () => {
@@ -11,7 +11,7 @@ const Navbar = () => {
       try {
         await signOut();
       } catch (e) {
-        console.error(`Puter sign out failed: ${e}`);
+        console.error(`Sign out failed: ${e}`);
       }
 
       return;
@@ -20,7 +20,7 @@ const Navbar = () => {
     try {
       await signIn();
     } catch (e) {
-      console.error(`Puter sign in failed: ${e}`);
+      console.error(`Sign in failed: ${e}`);
     }
   };
 
@@ -31,18 +31,30 @@ const Navbar = () => {
           <div className="brand">
             <Box className="logo" />
 
-            <span className="name">Roomify</span>
+            <span className="name">Plot My Room</span>
           </div>
 
           <ul className="links">
-            <a href="#">Product</a>
-            <a href="#">Pricing</a>
-            <a href="#">Community</a>
-            <a href="#">Enterprise</a>
+            <a href="#upload">Upload</a>
+            <a href="#projects">Projects</a>
+            <a href="#">Gallery</a>
+            <a href="#">Support</a>
           </ul>
         </div>
 
         <div className="actions">
+          <Button
+            onClick={toggleTheme}
+            size="sm"
+            variant="ghost"
+            className="theme-toggle"
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+            title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+          >
+            {theme === "light" ? <Moon size={14} /> : <Sun size={14} />}
+            <span>{theme === "light" ? "Dark" : "Light"}</span>
+          </Button>
+
           {isSignedIn ? (
             <>
               <span className="greeting">
@@ -60,7 +72,7 @@ const Navbar = () => {
               </Button>
 
               <a href="#upload" className="cta">
-                Get Started
+                Start Now
               </a>
             </>
           )}

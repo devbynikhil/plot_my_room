@@ -4,6 +4,8 @@ interface AuthState {
   userId: string | null;
 }
 
+type ThemeMode = "light" | "dark";
+
 interface Material {
   id: string;
   name: string;
@@ -92,6 +94,8 @@ type AuthContext = {
   refreshAuth: () => Promise<boolean>;
   signIn: () => Promise<boolean>;
   signOut: () => Promise<boolean>;
+  theme: ThemeMode;
+  toggleTheme: () => void;
 };
 
 type AuthRequiredModalProps = {

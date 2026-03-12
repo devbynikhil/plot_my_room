@@ -19,10 +19,14 @@
   }
 
   body {
-    background-color: #fdfbf7;
-    color: #1a1a1a;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
     font-family: Inter, sans-serif;
     -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease;
   }
 
   h1,
@@ -41,7 +45,7 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #fdfbf7;
+    background: var(--color-background);
   }
 
   ::-webkit-scrollbar-thumb {
@@ -135,6 +139,10 @@
 
       .actions {
         @apply flex items-center space-x-4;
+
+        .theme-toggle {
+          @apply inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-zinc-600 hover:text-black hover:bg-black/5;
+        }
 
         .greeting {
           @apply text-xs font-semibold uppercase tracking-wide text-zinc-500;
@@ -286,6 +294,14 @@
 
         .icon {
           @apply w-5 h-5 mr-2;
+        }
+      }
+
+      .actions {
+        @apply flex items-center gap-2;
+
+        .theme-toggle {
+          @apply inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-zinc-600 hover:text-black hover:bg-black/5;
         }
       }
     }
@@ -595,5 +611,161 @@
     &.loading {
       @apply text-sm text-zinc-500;
     }
+  }
+}
+
+@layer base {
+  html[data-theme="dark"] {
+    --color-background: #0f141b;
+    --color-foreground: #e7ecf3;
+    --color-surface: #151b23;
+    --color-surface-highlight: #1f2630;
+    --color-primary: #fb923c;
+    --color-secondary: #60a5fa;
+    --color-accent: #22d3ee;
+  }
+
+  html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: #334155;
+  }
+
+  html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+  }
+}
+
+@layer components {
+  html[data-theme="dark"] .btn.btn--secondary,
+  html[data-theme="dark"] .btn.btn--outline {
+    background: #18202a;
+    color: #e5e7eb;
+    border-color: #2e3a4a;
+  }
+
+  html[data-theme="dark"] .btn.btn--ghost {
+    color: #c6d0df;
+  }
+
+  html[data-theme="dark"] .navbar {
+    background: color-mix(in srgb, #0f141b 88%, transparent);
+    border-bottom-color: #1f2937;
+  }
+
+  html[data-theme="dark"] .navbar .inner .left .brand .logo,
+  html[data-theme="dark"] .navbar .inner .left .brand .name {
+    color: #f3f4f6;
+  }
+
+  html[data-theme="dark"] .navbar .inner .left .links a,
+  html[data-theme="dark"] .navbar .inner .actions .greeting,
+  html[data-theme="dark"] .navbar .inner .actions .login,
+  html[data-theme="dark"] .navbar .inner .actions .theme-toggle {
+    color: #9ca3af;
+  }
+
+  html[data-theme="dark"] .navbar .inner .left .links a:hover,
+  html[data-theme="dark"] .navbar .inner .actions .login:hover,
+  html[data-theme="dark"] .navbar .inner .actions .theme-toggle:hover {
+    color: #f3f4f6;
+    background: #1f2937;
+  }
+
+  html[data-theme="dark"] .navbar .inner .actions .cta,
+  html[data-theme="dark"] .home .hero .actions .cta {
+    background: #ea580c;
+    color: #fff;
+  }
+
+  html[data-theme="dark"] .home .hero .announce,
+  html[data-theme="dark"] .home .hero .upload-shell .upload-card,
+  html[data-theme="dark"] .home .projects,
+  html[data-theme="dark"] .home .projects .section-inner .projects-grid .project-card,
+  html[data-theme="dark"] .visualizer .panel,
+  html[data-theme="dark"] .upload .upload-status,
+  html[data-theme="dark"] .auth-modal .panel {
+    background: #151b23;
+    border-color: #263241;
+  }
+
+  html[data-theme="dark"] .home .hero .upload-shell {
+    background: linear-gradient(180deg, rgb(30 64 175 / 18%), rgb(15 20 27));
+    border-color: #1f3b75;
+  }
+
+  html[data-theme="dark"] .home .hero h1,
+  html[data-theme="dark"] .home .projects .section-inner .section-head .copy h2,
+  html[data-theme="dark"] .home .projects .section-inner .projects-grid .project-card .card-body h3,
+  html[data-theme="dark"] .visualizer .topbar .brand .logo,
+  html[data-theme="dark"] .visualizer .topbar .brand .name,
+  html[data-theme="dark"] .visualizer .panel .panel-header .panel-meta h2,
+  html[data-theme="dark"] .visualizer .panel .panel-header .panel-meta h3 {
+    color: #f3f4f6;
+  }
+
+  html[data-theme="dark"] .home .hero .subtitle,
+  html[data-theme="dark"] .home .projects .section-inner .section-head .copy p,
+  html[data-theme="dark"] .home .projects .section-inner .projects-grid .project-card .card-body .meta,
+  html[data-theme="dark"] .upload .dropzone .drop-content .help,
+  html[data-theme="dark"] .visualizer .panel .panel-header .panel-meta p,
+  html[data-theme="dark"] .visualizer .panel.compare .panel-header .hint,
+  html[data-theme="dark"] .visualizer .topbar .actions .theme-toggle,
+  html[data-theme="dark"] .visualizer .topbar .exit {
+    color: #94a3b8;
+  }
+
+  html[data-theme="dark"] .home .projects .section-inner .projects-grid .project-card .preview,
+  html[data-theme="dark"] .visualizer .panel .render-area,
+  html[data-theme="dark"] .visualizer .panel.compare .compare-stage,
+  html[data-theme="dark"] .upload .dropzone {
+    background: #111827;
+  }
+
+  html[data-theme="dark"] .upload .dropzone {
+    border-color: #334155;
+  }
+
+  html[data-theme="dark"] .upload .dropzone .drop-content p,
+  html[data-theme="dark"] .upload .upload-status .status-content h3,
+  html[data-theme="dark"] .visualizer .panel .render-area .render-overlay .rendering-card .title {
+    color: #e5e7eb;
+  }
+
+  html[data-theme="dark"] .visualizer .panel .render-area .render-overlay {
+    background: rgb(15 20 27 / 72%);
+  }
+
+  html[data-theme="dark"] .visualizer .panel .render-area .render-overlay .rendering-card {
+    background: #151b23;
+    border-color: #2c3a4c;
+  }
+
+  html[data-theme="dark"] .home .hero .upload-shell .upload-card .upload-head .upload-icon,
+  html[data-theme="dark"] .upload .dropzone.is-dragging {
+    background: rgb(234 88 12 / 22%);
+  }
+
+  html[data-theme="dark"] .home .hero .upload-shell .upload-card .upload-head p,
+  html[data-theme="dark"] .visualizer .panel .render-area .render-overlay .rendering-card .subtitle {
+    color: #9ca3af;
+  }
+
+  html[data-theme="dark"] .home .projects .section-inner .projects-grid .project-card .card-body {
+    background: #151b23;
+    border-top-color: #2b3645;
+  }
+
+  html[data-theme="dark"] .home .projects .section-inner .projects-grid .project-card .preview .badge {
+    background: rgb(15 20 27 / 85%);
+    border-color: #334155;
+  }
+
+  html[data-theme="dark"] .home .projects .section-inner .projects-grid .project-card .preview .badge span {
+    color: #d1d5db;
+  }
+
+  html[data-theme="dark"] .home .projects .section-inner .projects-grid .project-card .card-body .arrow {
+    background: #111827;
+    border-color: #334155;
+    color: #94a3b8;
   }
 }

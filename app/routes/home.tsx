@@ -9,8 +9,12 @@ import { createProject, getProjects } from "../../lib/puter.action";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
+    { title: "Plot My Room" },
+    {
+      name: "description",
+      content:
+        "Plot My Room helps you convert floor plans into clean AI room visualizations.",
+    },
   ];
 }
 
@@ -24,7 +28,7 @@ export default function Home() {
       if (isCreatingProjectRef.current) return false;
       isCreatingProjectRef.current = true;
       const newId = Date.now().toString();
-      const name = `Residence ${newId}`;
+      const name = `Layout ${newId}`;
 
       const newItem = {
         id: newId,
@@ -80,19 +84,19 @@ export default function Home() {
             <div className="pulse"></div>
           </div>
 
-          <p>Introducing Roomify 2.0</p>
+          <p>Introducing Plot My Room</p>
         </div>
 
-        <h1>Build beautiful spaces at the speed of thought with Roomify</h1>
+        <h1>Design smarter spaces with Plot My Room</h1>
 
         <p className="subtitle">
-          Roomify is an AI-first design environment that helps you visualize,
-          render, and ship architectural projects faster than ever.
+          Turn your 2D plans into polished room visuals in minutes while
+          keeping every layout detail clear and editable.
         </p>
 
         <div className="actions">
           <a href="#upload" className="cta">
-            Start Building <ArrowRight className="icon" />
+            Start Visualizing <ArrowRight className="icon" />
           </a>
 
           <Button variant="outline" size="lg" className="demo">
@@ -109,8 +113,8 @@ export default function Home() {
                 <Layers className="icon" />
               </div>
 
-              <h3>Upload your floor plan</h3>
-              <p>Supports JPG, PNG, formats up to 10MB</p>
+              <h3>Upload your room layout</h3>
+              <p>Supports JPG and PNG files up to 50 MB</p>
             </div>
 
             <Upload onComplete={handleUploadComplete} />
@@ -118,14 +122,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="projects">
+      <section id="projects" className="projects">
         <div className="section-inner">
           <div className="section-head">
             <div className="copy">
               <h2>Projects</h2>
               <p>
-                Your latest work and shared community projects, all in one
-                place.
+                Your latest saved layouts and renders, organized in one place.
               </p>
             </div>
           </div>
@@ -142,7 +145,7 @@ export default function Home() {
                     <img src={renderedImage || sourceImage} alt="Project" />
 
                     <div className="badge">
-                      <span>Community</span>
+                      <span>Saved</span>
                     </div>
                   </div>
 
@@ -153,7 +156,7 @@ export default function Home() {
                       <div className="meta">
                         <Clock size={12} />
                         <span>{new Date(timestamp).toLocaleDateString()}</span>
-                        <span>By JS Mastery</span>
+                        <span>By Nikhil Kumar</span>
                       </div>
                     </div>
                     <div className="arrow">
