@@ -257,6 +257,35 @@ const VisualizerId = () => {
             )}
           </div>
         </div>
+
+        <div className="detail-grid">
+          <div className="detail-card">
+            <p className="label">Workspace status</p>
+            <h3>{isProcessing ? "Rendering current layout" : "Ready for review"}</h3>
+            <p className="body">
+              Use the comparison view to inspect source and generated output
+              before exporting the final image.
+            </p>
+          </div>
+
+          <div className="detail-card">
+            <p className="label">Current project</p>
+            <h3>{project?.name || `Layout ${id}`}</h3>
+            <p className="body">
+              Your saved item remains available in the projects section on the
+              home page for future access.
+            </p>
+          </div>
+
+          <div className="detail-card accent">
+            <p className="label">Output actions</p>
+            <h3>Compare, validate, export</h3>
+            <p className="body">
+              The editor keeps the same render and export flow, now presented
+              in a clearer workspace layout.
+            </p>
+          </div>
+        </div>
       </section>
     </div>
   );

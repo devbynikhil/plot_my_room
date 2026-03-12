@@ -144,6 +144,10 @@
           @apply inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-zinc-600 hover:text-black hover:bg-black/5;
         }
 
+        .menu-toggle {
+          @apply inline-flex md:hidden items-center justify-center;
+        }
+
         .greeting {
           @apply text-xs font-semibold uppercase tracking-wide text-zinc-500;
         }
@@ -158,6 +162,30 @@
 
         .cta {
           @apply inline-flex items-center justify-center rounded-md font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed px-3 py-1.5 text-xs uppercase tracking-wide bg-primary text-white hover:bg-[#EA580C] shadow-sm;
+        }
+      }
+    }
+
+    .mobile-menu {
+      @apply md:hidden px-4 pb-4;
+
+      .menu-panel {
+        @apply max-w-7xl mx-auto rounded-[1.5rem] border border-zinc-200 bg-white shadow-[0_20px_60px_rgba(15,23,42,0.10)] p-4;
+
+        .menu-links {
+          @apply grid gap-2 mb-4;
+
+          a {
+            @apply rounded-2xl border border-zinc-200 px-4 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-zinc-700 bg-zinc-50 hover:bg-zinc-100;
+          }
+        }
+
+        .menu-actions {
+          @apply grid gap-2;
+
+          .theme-toggle {
+            @apply justify-center border border-zinc-200 rounded-xl px-3 py-3 bg-white;
+          }
         }
       }
     }
@@ -317,6 +345,30 @@
 
     .content {
       @apply w-full max-w-6xl grid grid-cols-1 gap-6 relative z-10;
+    }
+
+    .detail-grid {
+      @apply grid grid-cols-1 lg:grid-cols-3 gap-4;
+
+      .detail-card {
+        @apply rounded-[1.5rem] border border-zinc-200 bg-white p-5 shadow-sm;
+
+        .label {
+          @apply text-[10px] font-bold uppercase tracking-[0.24em] text-zinc-400 mb-3;
+        }
+
+        h3 {
+          @apply text-2xl font-serif text-black mb-3;
+        }
+
+        .body {
+          @apply text-sm text-zinc-500 leading-relaxed;
+        }
+
+        &.accent {
+          @apply bg-linear-to-br from-orange-50 to-white border-orange-200;
+        }
+      }
     }
 
     .panel {
@@ -916,6 +968,14 @@
     border-bottom-color: #1f2937;
   }
 
+  html[data-theme="dark"] .navbar .mobile-menu .menu-panel,
+  html[data-theme="dark"] .navbar .mobile-menu .menu-panel .menu-links a,
+  html[data-theme="dark"] .navbar .mobile-menu .menu-panel .menu-actions .theme-toggle,
+  html[data-theme="dark"] .visualizer .detail-grid .detail-card {
+    background: #151b23;
+    border-color: #334155;
+  }
+
   html[data-theme="dark"] .navbar .inner .left .brand .logo,
   html[data-theme="dark"] .navbar .inner .left .brand .name {
     color: #f3f4f6;
@@ -924,7 +984,8 @@
   html[data-theme="dark"] .navbar .inner .left .links a,
   html[data-theme="dark"] .navbar .inner .actions .greeting,
   html[data-theme="dark"] .navbar .inner .actions .login,
-  html[data-theme="dark"] .navbar .inner .actions .theme-toggle {
+  html[data-theme="dark"] .navbar .inner .actions .theme-toggle,
+  html[data-theme="dark"] .navbar .mobile-menu .menu-panel .menu-links a {
     color: #9ca3af;
   }
 
@@ -984,6 +1045,7 @@
   html[data-theme="dark"] .home .support-section .support-grid .support-card h3,
   html[data-theme="dark"] .home .workflow-section .workflow-grid .workflow-card h3,
   html[data-theme="dark"] .home .feature-section .feature-grid .feature-card h3,
+  html[data-theme="dark"] .visualizer .detail-grid .detail-card h3,
   html[data-theme="dark"] .home .projects .section-inner .projects-grid .project-card .card-body h3,
   html[data-theme="dark"] .visualizer .topbar .brand .logo,
   html[data-theme="dark"] .visualizer .topbar .brand .name,
@@ -998,6 +1060,7 @@
   html[data-theme="dark"] .home .support-section .support-grid .support-card p,
   html[data-theme="dark"] .home .workflow-section .workflow-grid .workflow-card p,
   html[data-theme="dark"] .home .feature-section .feature-grid .feature-card p,
+  html[data-theme="dark"] .visualizer .detail-grid .detail-card .body,
   html[data-theme="dark"] .home .projects .section-inner .section-head .copy p,
   html[data-theme="dark"] .home .projects .section-inner .projects-grid .project-card .card-body .meta,
   html[data-theme="dark"] .upload .dropzone .drop-content .help,
@@ -1066,7 +1129,8 @@
   html[data-theme="dark"] .home .feature-section .section-head .eyebrow,
   html[data-theme="dark"] .home .support-section .support-banner .copy .eyebrow,
   html[data-theme="dark"] .home .projects .section-head .copy .eyebrow,
-  html[data-theme="dark"] .home .workflow-section .workflow-grid .workflow-card .step-number {
+  html[data-theme="dark"] .home .workflow-section .workflow-grid .workflow-card .step-number,
+  html[data-theme="dark"] .visualizer .detail-grid .detail-card .label {
     color: #64748b;
   }
 
@@ -1074,6 +1138,57 @@
   html[data-theme="dark"] .home .projects {
     background: #10161f;
     border-color: #1f2937;
+  }
+
+  @media (max-width: 767px) {
+    .navbar .inner .actions .theme-toggle span,
+    .visualizer .topbar .actions .theme-toggle span,
+    .visualizer .topbar .exit .icon + * {
+      display: none;
+    }
+
+    .navbar .inner .actions .cta,
+    .navbar .inner .actions .greeting,
+    .navbar .inner .actions > .btn:not(.theme-toggle):not(.menu-toggle) {
+      display: none;
+    }
+
+    .home .hero .hero-grid {
+      text-align: left;
+    }
+
+    .home .hero .hero-copy,
+    .home .hero .hero-grid,
+    .home .hero .upload-shell,
+    .home .workflow-section .section-head.split,
+    .home .feature-section .section-head.split,
+    .support-section .support-banner {
+      align-items: stretch;
+    }
+
+    .home .hero h1 {
+      font-size: 2.9rem;
+    }
+
+    .home .projects .section-inner .projects-grid {
+      gap: 1rem;
+    }
+
+    .visualizer .topbar {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .visualizer .panel .panel-header,
+    .visualizer .panel .panel-strip,
+    .visualizer .detail-grid .detail-card,
+    .home .hero .hero-spotlight .spotlight-panel,
+    .home .workflow-section .workflow-grid .workflow-card,
+    .home .feature-section .feature-grid .feature-card,
+    .home .support-section .support-grid .support-card {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
   }
 
   html[data-theme="dark"] .upload .dropzone {
