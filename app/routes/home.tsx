@@ -1,7 +1,17 @@
 import type { Route } from "./+types/home";
 import Navbar from "../../components/Navbar";
-import { ArrowRight, ArrowUpRight, Clock, Layers } from "lucide-react";
-import Button from "../../components/ui/Button";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Clock,
+  Download,
+  Layers,
+  ScanLine,
+  ShieldCheck,
+  Sparkles,
+  Wand2,
+} from "lucide-react";
 import Upload from "../../components/Upload";
 import { useNavigate } from "react-router";
 import { useEffect, useRef, useState } from "react";
@@ -22,6 +32,69 @@ export default function Home() {
   const navigate = useNavigate();
   const [projects, setProjects] = useState<DesignItem[]>([]);
   const isCreatingProjectRef = useRef(false);
+
+  const workflow = [
+    {
+      icon: Layers,
+      title: "Upload your layout",
+      description:
+        "Start with a clean JPG or PNG floor plan and keep the exact room geometry intact.",
+    },
+    {
+      icon: Wand2,
+      title: "Generate the render",
+      description:
+        "The visualizer transforms the plan into a polished room view without changing your existing flow.",
+    },
+    {
+      icon: ScanLine,
+      title: "Compare and export",
+      description:
+        "Review before-and-after output, then export the rendered image when it is ready.",
+    },
+  ];
+
+  const featureCards = [
+    {
+      icon: Sparkles,
+      title: "Cleaner concept previews",
+      description:
+        "Create client-ready visuals that feel more refined than a raw floor plan screenshot.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Same safe workflow",
+      description:
+        "Uploads, generation, history, and project navigation remain unchanged under the new UI.",
+    },
+    {
+      icon: Clock,
+      title: "Faster project review",
+      description:
+        "Surface recent layouts quickly and jump back into the visualizer with one click.",
+    },
+    {
+      icon: Download,
+      title: "Export-ready results",
+      description:
+        "Keep the same export behavior while presenting it inside a clearer workspace.",
+    },
+  ];
+
+  const supportCards = [
+    {
+      title: "Best upload format",
+      body: "Use a flat top-down room plan with visible walls and openings for cleaner output.",
+    },
+    {
+      title: "Theme aware workspace",
+      body: "Light and dark themes now stay readable across landing, upload, project cards, and editor views.",
+    },
+    {
+      title: "Project continuity",
+      body: "Saved items, routing, and generation continue using the same underlying data structure.",
+    },
+  ];
 
   const handleUploadComplete = async (base64Image: string) => {
     try {
@@ -79,29 +152,85 @@ export default function Home() {
       <Navbar />
 
       <section className="hero">
-        <div className="announce">
-          <div className="dot">
-            <div className="pulse"></div>
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <div className="announce">
+              <div className="dot">
+                <div className="pulse"></div>
+              </div>
+
+              <p>Introducing Plot My Room</p>
+            </div>
+
+            <h1>Sharper room visualization for layouts that need to be seen fast</h1>
+
+            <p className="subtitle">
+              Upload a plan, generate a render, compare the result, and keep
+              your saved work organized in one clean interface.
+            </p>
+
+            <div className="actions">
+              <a href="#upload" className="cta">
+                Start Visualizing <ArrowRight className="icon" />
+              </a>
+
+              <a href="#workflow" className="secondary-link">
+                See Workflow
+              </a>
+            </div>
+
+            <div className="hero-stats">
+              <div className="stat-card">
+                <span className="value">2D to Render</span>
+                <span className="label">Structured input, polished output</span>
+              </div>
+              <div className="stat-card accent">
+                <span className="value">Theme Ready</span>
+                <span className="label">Light and dark modes stay consistent</span>
+              </div>
+              <div className="stat-card muted">
+                <span className="value">Projects Saved</span>
+                <span className="label">Return to any layout from your dashboard</span>
+              </div>
+            </div>
           </div>
 
-          <p>Introducing Plot My Room</p>
-        </div>
+          <div className="hero-spotlight">
+            <div className="spotlight-panel">
+              <div className="panel-kicker">
+                <Sparkles className="kicker-icon" />
+                <span>Live Workflow</span>
+              </div>
 
-        <h1>Design smarter spaces with Plot My Room</h1>
+              <h3>Built for quick room studies, iteration, and visual review.</h3>
 
-        <p className="subtitle">
-          Turn your 2D plans into polished room visuals in minutes while
-          keeping every layout detail clear and editable.
-        </p>
+              <div className="spotlight-list">
+                {workflow.map(({ icon: Icon, title, description }) => (
+                  <div key={title} className="spotlight-item">
+                    <div className="spotlight-icon">
+                      <Icon size={18} />
+                    </div>
 
-        <div className="actions">
-          <a href="#upload" className="cta">
-            Start Visualizing <ArrowRight className="icon" />
-          </a>
+                    <div>
+                      <h4>{title}</h4>
+                      <p>{description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
 
-          <Button variant="outline" size="lg" className="demo">
-            Watch Demo
-          </Button>
+              <div className="spotlight-foot">
+                <div className="mini-card">
+                  <span>Responsive layout</span>
+                  <strong>Desktop and mobile ready</strong>
+                </div>
+                <div className="mini-card">
+                  <span>Existing app flow</span>
+                  <strong>Preserved and intact</strong>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div id="upload" className="upload-shell">
@@ -118,6 +247,74 @@ export default function Home() {
             </div>
 
             <Upload onComplete={handleUploadComplete} />
+
+            <div className="upload-notes">
+              <div>
+                <CheckCircle2 size={16} />
+                <span>Original layout preserved</span>
+              </div>
+              <div>
+                <CheckCircle2 size={16} />
+                <span>Project saved before generation starts</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflow" className="workflow-section">
+        <div className="section-inner">
+          <div className="section-head split">
+            <div className="copy">
+              <p className="eyebrow">Workflow</p>
+              <h2>One clear path from plan upload to final render</h2>
+            </div>
+
+            <p className="section-note">
+              The interface is more structured now, but the app still follows
+              the same creation, storage, and visualizer logic underneath.
+            </p>
+          </div>
+
+          <div className="workflow-grid">
+            {workflow.map(({ icon: Icon, title, description }, index) => (
+              <div key={title} className="workflow-card">
+                <div className="step-number">0{index + 1}</div>
+                <div className="step-icon">
+                  <Icon size={18} />
+                </div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="feature-section">
+        <div className="section-inner">
+          <div className="section-head split">
+            <div className="copy">
+              <p className="eyebrow">Why It Feels Better</p>
+              <h2>Better hierarchy, better spacing, better review flow</h2>
+            </div>
+
+            <p className="section-note">
+              The refreshed interface emphasizes upload, recent work, and
+              comparison views without adding complexity to the existing system.
+            </p>
+          </div>
+
+          <div className="feature-grid">
+            {featureCards.map(({ icon: Icon, title, description }) => (
+              <article key={title} className="feature-card">
+                <div className="feature-icon">
+                  <Icon size={18} />
+                </div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -126,6 +323,7 @@ export default function Home() {
         <div className="section-inner">
           <div className="section-head">
             <div className="copy">
+              <p className="eyebrow">Recent Work</p>
               <h2>Projects</h2>
               <p>
                 Your latest saved layouts and renders, organized in one place.
@@ -134,8 +332,13 @@ export default function Home() {
           </div>
 
           <div className="projects-grid">
-            {projects.map(
-              ({ id, name, renderedImage, sourceImage, timestamp }) => (
+            {projects.length === 0 ? (
+              <div className="empty">
+                No saved projects yet. Upload a room layout above to generate
+                your first visualization.
+              </div>
+            ) : (
+              projects.map(({ id, name, renderedImage, sourceImage, timestamp }) => (
                 <div
                   key={id}
                   className="project-card group"
@@ -164,8 +367,32 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-              ),
+              ))
             )}
+          </div>
+        </div>
+      </section>
+
+      <section id="support" className="support-section">
+        <div className="section-inner">
+          <div className="support-banner">
+            <div className="copy">
+              <p className="eyebrow">Workspace Notes</p>
+              <h2>Designed to feel more complete without changing behavior</h2>
+            </div>
+
+            <a href="#upload" className="banner-link">
+              Upload a Layout <ArrowRight className="icon" />
+            </a>
+          </div>
+
+          <div className="support-grid">
+            {supportCards.map(({ title, body }) => (
+              <article key={title} className="support-card">
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

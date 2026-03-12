@@ -36,9 +36,9 @@ const Navbar = () => {
 
           <ul className="links">
             <a href="#upload">Upload</a>
+            <a href="#workflow">Workflow</a>
             <a href="#projects">Projects</a>
-            <a href="#">Gallery</a>
-            <a href="#">Support</a>
+            <a href="#support">Support</a>
           </ul>
         </div>
 

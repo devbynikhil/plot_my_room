@@ -174,6 +174,18 @@ const VisualizerId = () => {
             </div>
           </div>
 
+          <div className="panel-strip">
+            <span className="strip-item">Source uploaded</span>
+            <span className="strip-item">
+              {isProcessing
+                ? "Rendering in progress"
+                : currentImage
+                  ? "Render ready"
+                  : "Awaiting render"}
+            </span>
+            <span className="strip-item">Compare and export</span>
+          </div>
+
           <div className={`render-area ${isProcessing ? "is-processing" : ""}`}>
             {currentImage ? (
               <img src={currentImage} alt="AI Render" className="render-img" />
